@@ -1,0 +1,271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 16px 0 36px;
+}
+
+.escena {
+  position: relative;
+  width: min(92vw, 78dvh, 660px);
+}
+
+/* Brillo cálido/blanco en la base del tronco */
+.escena::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 224, 150, 0.50) 0%,
+    rgba(255, 196, 110, 0.22) 40%,
+    rgba(255, 196, 110, 0) 75%
+  );
+  filter: blur(18px);
+  z-index: 0;
+  pointer-events: none;
+  animation: pulso-suave 4s ease-in-out infinite;
+}
+
+@keyframes pulso-suave {
+  0%, 100% {
+    opacity: 0.7;
+    transform: translateX(-50%) scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+.huarango {
+  width: 100%;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+
+.regalo {
+  position: absolute;
+  background: none;
+  border: none;
+  padding: 0;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.regalo img {
+  width: 100%;
+  display: block;
+}
+
+/* Regalos interactivos: brillo neón blanco detrás */
+.regalo:not(.r4) {
+  cursor: pointer;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+}
+
+@media (hover: hover) {
+  .regalo:not(.r4):hover {
+    transform: translateY(-4px) scale(1.06);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.95))
+            drop-shadow(0 0 22px rgba(255, 255, 255, 0.65));
+  }
+}
+
+/* r1: Regalo ROJO */
+.r1 {
+  width: 18%;
+  bottom: 9%;
+  left: 14%;
+  z-index: 3;
+}
+
+/* r2: Regalo VERDE alto */
+.r2 {
+  width: 27%;
+  bottom: 3%;
+  right: 14%;
+  z-index: 2;
+}
+
+/* r3: Regalo GRIS */
+.r3 {
+  width: 18%;
+  bottom: -4%;
+  right: 24%;
+  z-index: 4;
+}
+
+/* r4: Regalo ABIERTO morado (no interactivo) */
+.r4 {
+  width: 27%;
+  bottom: -3%;
+  left: 36%;
+  z-index: 3;
+  pointer-events: none;
+  cursor: default;
+}
+
+/* Fondo oscuro a pantalla completa */
+.modal-carta {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.88);
+  z-index: 100;
+  overflow-y: auto;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.modal-carta.oculto {
+  display: none;
+}
+
+.carta-contenedor {
+  position: relative;
+  width: min(92vw, 700px);
+  color: #2b2118;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 65px 52px;
+
+  background-image: url("assets/letter.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: top center;
+}
+
+.carta-contenido {
+  width: 100%;
+  text-align: center;
+  font-family: 'Patrick Hand', cursive;
+}
+
+.carta-contenido h2 {
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.carta-contenido p {
+  margin-top: 14px;
+  line-height: 1.6;
+  font-size: 1.2rem;
+}
+
+/* Botón de cerrar */
+.cerrar-carta {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cerrar-carta:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+@keyframes vibrar-bloqueado {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px) rotate(-3deg); }
+  40% { transform: translateX(6px) rotate(3deg); }
+  60% { transform: translateX(-5px) rotate(-2deg); }
+  80% { transform: translateX(5px) rotate(2deg); }
+}
+
+.r3.vibrar {
+  animation: vibrar-bloqueado 0.4s ease-in-out;
+}
+
+/* Guirnalda con cable y foquitos cálidos */
+.guirnalda {
+  position: absolute;
+  top: 8%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cable {
+  fill: none;
+  stroke: #243018;
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+
+.casquillo {
+  fill: #1f2419;
+}
+
+.bombilla {
+  fill: #fff1b8;
+  filter: drop-shadow(0 0 1.4px rgba(255, 215, 110, 0.95))
+          drop-shadow(0 0 3.2px rgba(255, 175, 65, 0.7));
+}
+
+.foco {
+  animation: parpadeo-calido 3.2s ease-in-out infinite;
+}
+
+@keyframes parpadeo-calido {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Ajuste específico para celular */
+@media (max-width: 600px) {
+  .carta-contenedor {
+    padding: 58px 46px 52px;
+  }
+
+  .carta-contenido h2 {
+    font-size: 1.35rem;
+  }
+
+  .carta-contenido p {
+    margin-top: 10px;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .cerrar-carta {
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+    top: 12px;
+    right: 14px;
+  }
+}
